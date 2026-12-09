@@ -1,0 +1,67 @@
+{
+  "sha256": "21b2691c521bec2c8aa425e60cfbab69f183823373d2daade726feea2a22ffc0",
+  "limits": [
+    "Direct run formatting only; inherited fonts and math styles need rendering.",
+    "Bounds use top-level extents; nested content may extend beyond a group.",
+    "No automatic judgment of scientific correctness or visual overlap."
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "part": "ppt/slides/slide1.xml",
+      "native_shapes": 136,
+      "native_connectors": 45,
+      "pictures": 0,
+      "text_characters": 925,
+      "explicit_font_characters": {
+        "Times New Roman": 840
+      },
+      "explicit_size_pt_characters": {
+        "22.5": 408,
+        "24.0": 196,
+        "25.5": 114,
+        "23.25": 48,
+        "27.0": 25,
+        "31.5": 21,
+        "18.48": 11,
+        "17.9": 8,
+        "19.64": 5,
+        "17.32": 4
+      },
+      "inherited_or_theme_font_runs": 0,
+      "shape_fill_srgb_counts": {
+        "BBDED6": 16,
+        "BEDDEA": 13,
+        "BBE2E3": 7,
+        "F2F2F2": 6,
+        "F3BFA7": 2,
+        "F4FAF8": 1
+      },
+      "explicit_line_pt_counts": {
+        "0.0": 90,
+        "2.1": 41,
+        "1.05": 24,
+        "1.65": 20,
+        "1.8": 4,
+        "1.125": 1,
+        "1.35": 1
+      },
+      "top_level_bounds_pt": [
+        4.87503937007874,
+        5.25,
+        1335.0,
+        652.1250393700788
+      ],
+      "outside_canvas": [],
+      "explicit_italic_runs": [],
+      "italic_paragraph_defaults": 0,
+      "forbidden_punctuation": []
+    }
+  ],
+  "violations": [],
+  "warnings": [],
+  "canvas_pt": [
+    1350.0,
+    660.0
+  ]
+}

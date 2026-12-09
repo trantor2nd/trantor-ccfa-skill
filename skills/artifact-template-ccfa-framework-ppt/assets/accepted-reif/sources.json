@@ -1,0 +1,11 @@
+{
+  "approval": "Explicit author approval of both specified PowerPoint decks on 2026-11-10",
+  "origin": "FER/deliverables/ReIF_WAM_CVPR_Experiments_20261109",
+  "preview": "Native PowerPoint render of the corresponding approved deck",
+  "files": {
+    "framework.png": "cf6636bf1ba3b9223740f397a0abcc20005480e3d0ef636c542073065dfdbb70",
+    "framework.pptx": "7d3701c98f5e4cd38976ab015f4113f10817dbe8e4aeb6afcf83ff3e2ef42dc2",
+    "teaser.png": "31c29454670bdfc84f0ab3bb59bf1f551612aaef7a9dba4c0a4ead223e8a11f9",
+    "teaser.pptx": "10f315188731f84aa31c34f190ad8c75392f2eca02575d1977ade1cbe0a4fe97"
+  }
+}

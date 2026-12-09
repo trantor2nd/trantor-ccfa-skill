@@ -1,0 +1,149 @@
+{
+  "schema_version": 4,
+  "source": "Curated directly from https://colorhunt.co/palettes/earth (3,000-12,000+ likes), adapted for CCF-A print-grade legibility while preserving authentic organic Earth undertones.",
+  "design_principle": "Authentic Color Hunt Earth Harmony: warm alabaster/linen neutrals (#F5F5F0 / #F9F8F6 / #F7F4EA) + organic botanical/fjord/sandstone hues + composed deep Earth strokes. Zero synthetic Excel-blue, zero neon, zero heavy dark mud.",
+  "aesthetic_guardrails": {
+    "white_bg_ratio_min": 0.45,
+    "white_bg_ratio_target": [0.50, 0.68],
+    "module_fill_hsv_s_max": 0.20,
+    "module_fill_hsv_v_min": 0.89,
+    "stroke_hsv_v_max": 0.68,
+    "vivid_pixel_ratio_max": 0.012,
+    "vivid_hsv_s_threshold": 0.60,
+    "mean_colored_sat_max": 0.25,
+    "max_semantic_hue_families": 2,
+    "max_badge_icons_per_figure": 3,
+    "hollow_box_void_ratio_max": 0.48,
+    "require_uniform_sibling_stage_chrome": true,
+    "default_ink_hex": "#2E3330"
+  },
+  "default_palette": "earth_sage_sand",
+  "palettes": {
+    "earth_sage_sand": {
+      "name": "Sage & Sandstone (桉树绿与暖砂岩 · 默认旗舰)",
+      "colorhunt_origin": ["#5D866C", "#C2A68C", "#E6D8C3", "#F5F5F0"],
+      "colorhunt_likes": "4,205+ likes (Color Hunt Earth #3 / #28)",
+      "vibe": "Serene, organic Scandinavian gallery aesthetic. Soft eucalyptus green paired with raw sandstone linen and warm alabaster.",
+      "canvas_bg": "#FFFFFF",
+      "stage_bg": "#FAF9F6",
+      "stage_border": "#B8AE9E",
+      "stage_header_bg": "#F5F5F0",
+      "ink": "#2D332F",
+      "muted_ink": "#606661",
+      "connector": "#49544D",
+      "roles": {
+        "primary":   { "fill": "#EFF4F0", "stroke": "#5D866C", "text": "#2D4A38", "token": "#B3CCBC" },
+        "stone":     { "fill": "#F5EFE6", "stroke": "#A88D73", "text": "#544333", "token": "#E6D8C3" },
+        "neutral":   { "fill": "#F5F5F0", "stroke": "#9E9A90", "text": "#3A3A35", "token": "#DDDCD4" },
+        "secondary": { "fill": "#F1F4EC", "stroke": "#748873", "text": "#394638", "token": "#C5D1C4" },
+        "accent":    { "fill": "#F8EFE6", "stroke": "#B87C4C", "text": "#664123", "token": "#DFBC9E" }
+      },
+      "chart_series": ["#5D866C", "#C9BEB0", "#B87C4C", "#7D8D86", "#9E8D7B"]
+    },
+    "earth_slate_olive": {
+      "name": "Fjord Slate & Olive (峡湾岩蓝与橄榄芽)",
+      "colorhunt_origin": ["#313647", "#435663", "#A3B087", "#FFF8D4"],
+      "colorhunt_likes": "4,410 likes (Color Hunt Earth #25)",
+      "vibe": "High-gravitas editorial authority. Deep fjord slate anchored by warm parchment cream and organic soft olive for key innovations.",
+      "canvas_bg": "#FFFFFF",
+      "stage_bg": "#FAFBF9",
+      "stage_border": "#9BA4AA",
+      "stage_header_bg": "#F1F3F5",
+      "ink": "#313647",
+      "muted_ink": "#5A6270",
+      "connector": "#435663",
+      "roles": {
+        "primary":   { "fill": "#EEF2F5", "stroke": "#435663", "text": "#25323B", "token": "#B2C2CC" },
+        "secondary": { "fill": "#F3F6EE", "stroke": "#7C8A61", "text": "#404A2E", "token": "#C5D0AF" },
+        "stone":     { "fill": "#FAF6E8", "stroke": "#A69B78", "text": "#524B34", "token": "#E8DFC0" },
+        "neutral":   { "fill": "#F4F5F7", "stroke": "#8A929E", "text": "#313647", "token": "#D5D9DF" },
+        "accent":    { "fill": "#F9F1E8", "stroke": "#A8744C", "text": "#5E3D23", "token": "#DFC0A4" }
+      },
+      "chart_series": ["#435663", "#C5CBD1", "#8A996E", "#A8744C", "#7B8591"]
+    },
+    "earth_eucalyptus_mist": {
+      "name": "Eucalyptus & Ivory Moss (雾感尤加利与象牙苔)",
+      "colorhunt_origin": ["#819A91", "#A7C1A8", "#D1D8BE", "#EEEFE0"],
+      "colorhunt_likes": "8,813+ likes (Color Hunt Earth #32 / #23)",
+      "vibe": "Ultra-fresh, unified botanical harmony with zero chromatic friction. Ideal for dense multi-module frameworks.",
+      "canvas_bg": "#FFFFFF",
+      "stage_bg": "#FAFAF6",
+      "stage_border": "#AEB5AA",
+      "stage_header_bg": "#F2F4EC",
+      "ink": "#2C3632",
+      "muted_ink": "#5F6B66",
+      "connector": "#4F635C",
+      "roles": {
+        "primary":   { "fill": "#EEF4F2", "stroke": "#657E75", "text": "#2E4039", "token": "#AEC4BC" },
+        "secondary": { "fill": "#F1F6F0", "stroke": "#7B987D", "text": "#394D3B", "token": "#C1D6C2" },
+        "stone":     { "fill": "#F4F5EA", "stroke": "#9EA68A", "text": "#474D3B", "token": "#D1D8BE" },
+        "neutral":   { "fill": "#F6F6F2", "stroke": "#9A9E95", "text": "#383B36", "token": "#DCDEC8" },
+        "accent":    { "fill": "#F8F1E7", "stroke": "#AD835B", "text": "#5C4229", "token": "#E0C4A6" }
+      },
+      "chart_series": ["#6C877E", "#C9CEC4", "#8EA88F", "#AD835B", "#8F9982"]
+    },
+    "earth_fjord_oat": {
+      "name": "Fjord Mist & Warm Oat (雾蓝峡湾与燕麦木)",
+      "colorhunt_origin": ["#9BB4C0", "#E1D0B3", "#A18D6D", "#703B3B"],
+      "colorhunt_likes": "4,363 likes (Color Hunt Earth #27)",
+      "vibe": "Organic misty blue balanced by warm oat and driftwood. Clean cool-warm equilibrium without synthetic coldness.",
+      "canvas_bg": "#FFFFFF",
+      "stage_bg": "#FAF9F6",
+      "stage_border": "#B3ABA0",
+      "stage_header_bg": "#F2F4F5",
+      "ink": "#2D3338",
+      "muted_ink": "#61666B",
+      "connector": "#4E5F69",
+      "roles": {
+        "primary":   { "fill": "#EFF4F7", "stroke": "#6B8999", "text": "#2F4652", "token": "#B8CDD7" },
+        "stone":     { "fill": "#F7F1E6", "stroke": "#A18D6D", "text": "#524532", "token": "#E1D0B3" },
+        "neutral":   { "fill": "#F6F5F2", "stroke": "#9C9890", "text": "#3B3935", "token": "#DDDAD3" },
+        "secondary": { "fill": "#F0F4F2", "stroke": "#6F8B82", "text": "#324740", "token": "#BFD1CB" },
+        "accent":    { "fill": "#F7EEEE", "stroke": "#8F5A55", "text": "#59302C", "token": "#D6B5B2" }
+      },
+      "chart_series": ["#6B8999", "#CEC7BC", "#A18D6D", "#8F5A55", "#7B948B"]
+    },
+    "earth_linen_taupe": {
+      "name": "Porcelain Linen & Cashmere (瓷白亚麻与羊绒褐)",
+      "colorhunt_origin": ["#F9F8F6", "#EFE9E3", "#D9CFC7", "#C9B59C"],
+      "colorhunt_likes": "12,003 likes (#1 Most-Liked Color Hunt Earth #24)",
+      "vibe": "Quiet-luxury Kinfolk/editorial minimalism. Warm porcelain & cashmere anchored by a single calm mineral-sage accent.",
+      "canvas_bg": "#FFFFFF",
+      "stage_bg": "#F9F8F6",
+      "stage_border": "#C2B8AE",
+      "stage_header_bg": "#EFE9E3",
+      "ink": "#332E2A",
+      "muted_ink": "#69615A",
+      "connector": "#595048",
+      "roles": {
+        "primary":   { "fill": "#F5EFE8", "stroke": "#9E876D", "text": "#4D3E2E", "token": "#D8C6B1" },
+        "stone":     { "fill": "#EFE9E3", "stroke": "#A69B91", "text": "#4A423B", "token": "#D9CFC7" },
+        "neutral":   { "fill": "#F9F8F6", "stroke": "#ACA59E", "text": "#3E3935", "token": "#E2DDD7" },
+        "secondary": { "fill": "#EEF3F1", "stroke": "#687D75", "text": "#30403A", "token": "#B8C7C1" },
+        "accent":    { "fill": "#F8EFE9", "stroke": "#A87456", "text": "#5E3C28", "token": "#DFC0AE" }
+      },
+      "chart_series": ["#7D8D86", "#D2C9C0", "#A68C70", "#A87456", "#8C837A"]
+    },
+    "earth_sage_terracotta": {
+      "name": "Sage, Blush Clay & Cream (鼠尾草、柔陶与奶油亚麻)",
+      "colorhunt_origin": ["#A8BBA3", "#F7F4EA", "#EBD9D1", "#B87C4C"],
+      "colorhunt_likes": "4,237 likes (Color Hunt Earth #29 / #10)",
+      "vibe": "Warm, inviting, refined botanical-clay harmony. Distinctively fresh for multi-modal & embodied Teaser/Framework figures.",
+      "canvas_bg": "#FFFFFF",
+      "stage_bg": "#FAF9F4",
+      "stage_border": "#BDB6AA",
+      "stage_header_bg": "#F7F4EA",
+      "ink": "#31332E",
+      "muted_ink": "#66675F",
+      "connector": "#52584D",
+      "roles": {
+        "primary":   { "fill": "#EFF4EE", "stroke": "#6F856B", "text": "#354533", "token": "#B6C9B2" },
+        "secondary": { "fill": "#F7EFEA", "stroke": "#A68074", "text": "#543B33", "token": "#E6CFC6" },
+        "stone":     { "fill": "#F7F4EA", "stroke": "#A89E86", "text": "#4F4838", "token": "#E3DBC6" },
+        "neutral":   { "fill": "#F6F6F2", "stroke": "#9B9D95", "text": "#3D3F39", "token": "#DCDED6" },
+        "accent":    { "fill": "#FAF0E6", "stroke": "#B87C4C", "text": "#664022", "token": "#E0BD9E" }
+      },
+      "chart_series": ["#738A6F", "#D1CAC0", "#B87C4C", "#A68074", "#968E79"]
+    }
+  }
+}

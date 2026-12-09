@@ -1,0 +1,421 @@
+{
+  "sha256": "95192dcd776a121aaa42809616fe9fb909ae768aaf7128917b8cac338b399bcd",
+  "limits": [
+    "Direct run formatting only; inherited fonts and math styles need rendering.",
+    "Bounds use top-level extents; nested content may extend beyond a group.",
+    "No automatic judgment of scientific correctness or visual overlap."
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "part": "ppt/slides/slide1.xml",
+      "native_shapes": 180,
+      "native_connectors": 41,
+      "pictures": 43,
+      "text_characters": 742,
+      "explicit_font_characters": {
+        "Times New Roman": 519,
+        "Aptos": 16
+      },
+      "explicit_size_pt_characters": {
+        "12.0": 224,
+        "13.0": 162,
+        "16.0": 90,
+        "10.0": 23,
+        "11.5": 15,
+        "18.0": 12,
+        "14.0": 6,
+        "20.0": 3
+      },
+      "inherited_or_theme_font_runs": 0,
+      "shape_fill_srgb_counts": {
+        "BBE2E3": 13,
+        "82BDD7": 11,
+        "BEDDEA": 10,
+        "F2F2F2": 4,
+        "BFBFBF": 4,
+        "BBDED6": 4,
+        "30E3CA": 4,
+        "D9D9D9": 3,
+        "E8E8E8": 3,
+        "46CDCF": 2,
+        "BCEDEE": 2,
+        "C9C9C9": 2,
+        "D1D1D1": 2,
+        "54B6B8": 2,
+        "E97132": 1,
+        "E4F9F5": 1,
+        "11999E": 1,
+        "61C0BF": 1,
+        "CDEAEB": 1,
+        "156082": 1,
+        "F1F9F9": 1,
+        "DCEFF0": 1,
+        "C8E8E8": 1,
+        "ECECEC": 1,
+        "80C9CB": 1,
+        "8EE0E2": 1
+      },
+      "explicit_line_pt_counts": {
+        "1.5": 138,
+        "1.0": 13,
+        "3.0": 9,
+        "2.0": 8,
+        "0.025": 1
+      },
+      "top_level_bounds_pt": [
+        0.45755905511811024,
+        1.3750393700787402,
+        818.3117322834645,
+        314.12503937007875
+      ],
+      "outside_canvas": [],
+      "explicit_italic_runs": [
+        "k",
+        "k",
+        "k",
+        "“Place the wooden block on the pad.”"
+      ],
+      "italic_paragraph_defaults": 0,
+      "forbidden_punctuation": []
+    },
+    {
+      "number": 2,
+      "part": "ppt/slides/slide2.xml",
+      "native_shapes": 116,
+      "native_connectors": 28,
+      "pictures": 13,
+      "text_characters": 622,
+      "explicit_font_characters": {
+        "Times New Roman": 480
+      },
+      "explicit_size_pt_characters": {
+        "12.0": 297,
+        "10.0": 150,
+        "14.0": 33
+      },
+      "inherited_or_theme_font_runs": 0,
+      "shape_fill_srgb_counts": {
+        "BEDDEA": 14,
+        "BBE2E3": 6,
+        "BBDED6": 6,
+        "BFBFBF": 4,
+        "F2F2F2": 3,
+        "E9E9E9": 2,
+        "EEF6F9": 2,
+        "4BACC6": 1,
+        "D1E2E9": 1,
+        "E99E82": 1
+      },
+      "explicit_line_pt_counts": {
+        "1.5": 63,
+        "0.75": 17,
+        "2.0": 12,
+        "1.0": 1
+      },
+      "top_level_bounds_pt": [
+        0.3292913385826772,
+        0.0,
+        614.7355905511812,
+        270.02811023622047
+      ],
+      "outside_canvas": [],
+      "explicit_italic_runs": [
+        "“Pick up the shoe from the table and place it on the mat.”"
+      ],
+      "italic_paragraph_defaults": 0,
+      "forbidden_punctuation": []
+    },
+    {
+      "number": 3,
+      "part": "ppt/slides/slide3.xml",
+      "native_shapes": 305,
+      "native_connectors": 14,
+      "pictures": 20,
+      "text_characters": 1314,
+      "explicit_font_characters": {
+        "Times New Roman": 1142,
+        "Calibri": 42,
+        "Sitka Banner": 25
+      },
+      "explicit_size_pt_characters": {
+        "10.0": 315,
+        "12.0": 239,
+        "7.0": 208,
+        "14.0": 151,
+        "20.0": 107,
+        "11.0": 86,
+        "10.5": 68,
+        "24.0": 22,
+        "18.0": 13
+      },
+      "inherited_or_theme_font_runs": 0,
+      "shape_fill_srgb_counts": {
+        "FFFFFF": 14,
+        "E4E3E3": 8,
+        "00AEEF": 4,
+        "D07CB3": 4,
+        "6ECFF6": 4,
+        "908AC2": 4,
+        "F9F9F9": 2,
+        "E8FAF3": 2,
+        "E7E6E6": 2,
+        "E7C4DD": 2,
+        "E4E3E6": 2,
+        "00BEF3": 2,
+        "6A65AD": 2,
+        "DDA6CC": 2,
+        "E6EFFF": 1,
+        "FFF6D3": 1,
+        "D2D0D0": 1,
+        "C6C4C4": 1,
+        "A5A5A5": 1,
+        "AFE2FA": 1,
+        "B5B1D8": 1
+      },
+      "explicit_line_pt_counts": {
+        "0.75": 200,
+        "1.5": 62,
+        "1.0": 6,
+        "1.75": 1
+      },
+      "top_level_bounds_pt": [
+        9.513464566929134,
+        -7.599055118110236,
+        1075.391968503937,
+        418.25787401574803
+      ],
+      "outside_canvas": [
+        {
+          "name": "组合 383",
+          "bounds_pt": [
+            9.513464566929134,
+            -7.599055118110236,
+            1075.391968503937,
+            418.25787401574803
+          ]
+        }
+      ],
+      "explicit_italic_runs": [],
+      "italic_paragraph_defaults": 0,
+      "forbidden_punctuation": [
+        ":"
+      ]
+    },
+    {
+      "number": 4,
+      "part": "ppt/slides/slide4.xml",
+      "native_shapes": 175,
+      "native_connectors": 28,
+      "pictures": 28,
+      "text_characters": 1365,
+      "explicit_font_characters": {
+        "Times New Roman": 1087,
+        "Sitka Banner": 18,
+        "Georgia": 1
+      },
+      "explicit_size_pt_characters": {
+        "12.0": 573,
+        "14.0": 189,
+        "10.0": 149,
+        "17.19": 85,
+        "14.33": 85,
+        "11.0": 17,
+        "13.37": 8
+      },
+      "inherited_or_theme_font_runs": 0,
+      "shape_fill_srgb_counts": {
+        "FFFFFF": 31,
+        "E8FAF3": 6,
+        "00B0F0": 5,
+        "D7E9C6": 4,
+        "E6EFFF": 4,
+        "FFF2CC": 4,
+        "DEEBF7": 4,
+        "C5E0B4": 3,
+        "404040": 3,
+        "E8F1F9": 2,
+        "F1F1ED": 2,
+        "D7E6F3": 2,
+        "70AD47": 2,
+        "FFFBEF": 1,
+        "FFC000": 1,
+        "A5A5A5": 1,
+        "99E0BE": 1
+      },
+      "explicit_line_pt_counts": {
+        "1.5": 135,
+        "1.0": 31,
+        "0.026": 2,
+        "0.042": 1,
+        "0.04": 1
+      },
+      "top_level_bounds_pt": [
+        5.950866141732283,
+        34.831102362204724,
+        1112.033622047244,
+        422.99724409448817
+      ],
+      "outside_canvas": [
+        {
+          "name": "组合 3",
+          "bounds_pt": [
+            5.950866141732283,
+            34.831102362204724,
+            1112.033622047244,
+            422.99724409448817
+          ]
+        }
+      ],
+      "explicit_italic_runs": [
+        "N"
+      ],
+      "italic_paragraph_defaults": 0,
+      "forbidden_punctuation": [
+        ":"
+      ]
+    },
+    {
+      "number": 5,
+      "part": "ppt/slides/slide5.xml",
+      "native_shapes": 110,
+      "native_connectors": 33,
+      "pictures": 16,
+      "text_characters": 501,
+      "explicit_font_characters": {
+        "Times New Roman": 362,
+        "Cambria Math": 1
+      },
+      "explicit_size_pt_characters": {
+        "16.0": 244,
+        "20.0": 59,
+        "14.0": 53,
+        "18.0": 7
+      },
+      "inherited_or_theme_font_runs": 0,
+      "shape_fill_srgb_counts": {
+        "156082": 6,
+        "0E2841": 5,
+        "E1EAEF": 5,
+        "30364F": 4,
+        "5C96A6": 2,
+        "F8EBE4": 2,
+        "FCFCFC": 1,
+        "F5F5E7": 1,
+        "7AD3F6": 1,
+        "A2C0CE": 1,
+        "F7F7F7": 1,
+        "CFDCE3": 1,
+        "9BD5EF": 1,
+        "EAEAEA": 1,
+        "F0F0DB": 1,
+        "E1D9BC": 1,
+        "F3F3F5": 1,
+        "FBFBF5": 1,
+        "D5ECF8": 1,
+        "F7E9E1": 1,
+        "F0F0F0": 1
+      },
+      "explicit_line_pt_counts": {
+        "1.5": 113,
+        "1.75": 1
+      },
+      "top_level_bounds_pt": [
+        1.8749606299212598,
+        1.8353543307086615,
+        792.174094488189,
+        391.25
+      ],
+      "outside_canvas": [],
+      "explicit_italic_runs": [
+        "i",
+        "i+1",
+        "“Navigate and explore along the Catena.”",
+        "V",
+        "K",
+        "Q"
+      ],
+      "italic_paragraph_defaults": 0,
+      "forbidden_punctuation": [
+        ":"
+      ]
+    },
+    {
+      "number": 6,
+      "part": "ppt/slides/slide6.xml",
+      "native_shapes": 133,
+      "native_connectors": 64,
+      "pictures": 7,
+      "text_characters": 323,
+      "explicit_font_characters": {
+        "Times New Roman": 292
+      },
+      "explicit_size_pt_characters": {
+        "14.0": 163,
+        "10.0": 95,
+        "16.0": 34
+      },
+      "inherited_or_theme_font_runs": 0,
+      "shape_fill_srgb_counts": {
+        "DEEBF7": 9,
+        "E97132": 3,
+        "FFFDF1": 2,
+        "E6C9A7": 2,
+        "E3ECD2": 2,
+        "F6F0D7": 2,
+        "FEFBF9": 1,
+        "C9DAE3": 1,
+        "0E2841": 1,
+        "C2E4E6": 1,
+        "BDD395": 1,
+        "E1CD79": 1,
+        "A7B491": 1,
+        "859767": 1,
+        "E4D288": 1,
+        "CBBFAB": 1,
+        "AF9C7D": 1,
+        "DA9977": 1,
+        "7596D1": 1,
+        "CBDBE5": 1
+      },
+      "explicit_line_pt_counts": {
+        "1.5": 162,
+        "0.041": 9,
+        "0.5": 3
+      },
+      "top_level_bounds_pt": [
+        3.1403149606299214,
+        2.25,
+        603.3750393700788,
+        274.9202362204724
+      ],
+      "outside_canvas": [],
+      "explicit_italic_runs": [
+        "“Place the wooden block into the cyan container, then leave",
+        "a mark.”",
+        "i-1",
+        "N",
+        "i"
+      ],
+      "italic_paragraph_defaults": 0,
+      "forbidden_punctuation": []
+    }
+  ],
+  "violations": [
+    "Slide 1 has explicit italic formatting",
+    "Slide 2 has explicit italic formatting",
+    "Slide 3 has 1 top-level objects outside canvas",
+    "Slide 3 has prohibited prose punctuation",
+    "Slide 4 has 1 top-level objects outside canvas",
+    "Slide 4 has explicit italic formatting",
+    "Slide 4 has prohibited prose punctuation",
+    "Slide 5 has explicit italic formatting",
+    "Slide 5 has prohibited prose punctuation",
+    "Slide 6 has explicit italic formatting"
+  ],
+  "warnings": [],
+  "canvas_pt": [
+    960.0,
+    540.0
+  ]
+}

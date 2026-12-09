@@ -1,0 +1,96 @@
+{
+  "slide": 1,
+  "source_sha256": "351fab8c420611c2a151e56f52b82cc6bc79e6395ad7f6dc7f1059323392ff82",
+  "scope": "Diagnostic of user supplied aligned trial. Shape bounding boxes only; minimums are this review design choices, not reference measurements.",
+  "body_size_pt_for_review": 28.5,
+  "clearances": [
+    {
+      "name": "MoT title breathing room",
+      "axis": "y",
+      "before": "mot-layer-title",
+      "after": "world-expert",
+      "minimum_pt": 14.25
+    },
+    {
+      "name": "Flow update caption gap",
+      "axis": "y",
+      "before": "flow-integrator",
+      "after": "flow-schedules",
+      "minimum_pt": 7.125,
+      "maximum_pt": 14.25
+    },
+    {
+      "name": "Read label first row gap",
+      "axis": "y",
+      "before": "read-source-label-0",
+      "after": "read-source-label-1",
+      "minimum_pt": 7.125
+    },
+    {
+      "name": "Read label second row gap",
+      "axis": "y",
+      "before": "read-source-label-1",
+      "after": "read-source-label-2",
+      "minimum_pt": 7.125
+    },
+    {
+      "name": "Fit title to objective",
+      "axis": "y",
+      "before": "inverse-fit-title",
+      "after": "inverse-fit-objective",
+      "minimum_pt": 7.125
+    },
+    {
+      "name": "Fit objective to trust",
+      "axis": "y",
+      "before": "inverse-fit-objective",
+      "after": "inverse-fit-trust",
+      "minimum_pt": 7.125
+    },
+    {
+      "name": "World token to attention label",
+      "axis": "x",
+      "before": "world-expert-kv-action-1",
+      "after": "world-expert-attn",
+      "minimum_pt": 7.125,
+      "maximum_pt": 14.25
+    },
+    {
+      "name": "Action token to attention label",
+      "axis": "x",
+      "before": "action-expert-kv-action-1",
+      "after": "action-expert-attn",
+      "minimum_pt": 7.125,
+      "maximum_pt": 14.25
+    }
+  ],
+  "clearance_groups": [
+    {
+      "name": "Paired expert label spacing",
+      "rules": [
+        "World token to attention label",
+        "Action token to attention label"
+      ],
+      "tolerance_pt": 1
+    }
+  ],
+  "coverage": {
+    "required_objects": [
+      "action-expert-attn",
+      "action-expert-kv-action-1",
+      "flow-integrator",
+      "flow-schedules",
+      "inverse-fit-objective",
+      "inverse-fit-title",
+      "inverse-fit-trust",
+      "mot-layer-title",
+      "read-source-label-0",
+      "read-source-label-1",
+      "read-source-label-2",
+      "world-expert",
+      "world-expert-attn",
+      "world-expert-kv-action-1"
+    ],
+    "exceptions": []
+  }
+}

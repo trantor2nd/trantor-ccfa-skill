@@ -1,0 +1,18 @@
+{
+  "slide": 1,
+  "purpose": "Diagnostic requirements for the rejected ReIF-WAM trial, not a universal content template",
+  "alignments": [
+    {"name": "Expert and shared-context token baseline", "field": "top", "objects": ["a-world-tokens-token-0", "a-working-tokens-token-0", "a-action-tokens-token-0"], "tolerance_pt": 1}
+  ],
+  "vertical_clearances": [
+    {"name": "Context formula above token strip", "above": "a-working-label", "below": "a-working-tokens-token-0", "minimum_pt": 4},
+    {"name": "Memory caption below update block", "above": "a-memory-update", "below": "a-memory-caption", "minimum_pt": 4},
+    {"name": "Distinct feedback captions", "above": "a-state-life", "below": "a-feedback-label", "minimum_pt": 4}
+  ],
+  "insets": [
+    {"name": "Student module footer", "container": "b-student-update", "object": "b-student-frozen", "minimum_pt": {"bottom": 6}}
+  ],
+  "allowed_fills": ["#BEDDEA", "#BBE2E3", "#BBDED6", "#F3BFA7", "#F2F2F2", "#F4FAF8"],
+  "palette_objects": ["a-world", "a-action", "a-working", "a-memory-update", "b-inversion-frame", "b-inverse-loss"],
+  "intentional_text_overlaps": []
+}

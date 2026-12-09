@@ -1,0 +1,7 @@
+interface:
+  display_name: "ccfa_framework_ppt"
+  short_description: "面向 CCF-A 论文的清新质感可编辑 PPTX 科研图生成（Teaser / Framework / Sub-Figure + 5门禁质检闭环）"
+  icon_large: "./assets/palettes_preview.png"
+  default_prompt: "使用 $artifact-template-ccfa-framework-ppt，按我的论文材料采用清新低饱和矿物质风格制作原生可编辑 PPTX 科研图（支持 Teaser、Framework 与正文细分图），并通过布局求解与视觉五门禁自检后交付。"
+policy:
+  allow_implicit_invocation: true
