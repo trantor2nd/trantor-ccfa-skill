@@ -14,18 +14,18 @@
 | [`skills/ccfa-paper-abstract`](skills/ccfa-paper-abstract/SKILL.md) | CCF-A 英文单段摘要起草与压缩 | 严格承接六类对象与架构/技术命名的单段英文摘要 |
 | [`skills/ccfa-paper-introduction`](skills/ccfa-paper-introduction/SKILL.md) | CCF-A 三段式英文引言撰写与对齐 | 展开科学问题、难点、解决理念与技术主线的三段式引言 |
 | [`skills/ccfa-paper-contribution`](skills/ccfa-paper-contribution/SKILL.md) | CCF-A 贡献列表提炼 | 3–4 条英文贡献列表（支持 Markdown / LaTeX `enumerate` 模板） |
-| [`skills/artifact-template-ccfa-framework-ppt`](skills/artifact-template-ccfa-framework-ppt/SKILL.md) | **CCF-A 原生可编辑 PPTX 科研绘图（V2）** | 覆盖 **Teaser（T1–T5）**、**Framework（F1–F6）** 与 **正文细分图（S1–S5）** 的全链路工程编译与五门禁自检 |
+| [`skills/artifact-template-ccfa-framework-ppt`](skills/artifact-template-ccfa-framework-ppt/SKILL.md) | **CCF-A 原生可编辑 PPTX 科研绘图（V3 创意解放架构）** | 只守高审美与科学底线，彻底解除死板模板牢笼，释放基座模型自由构图与前端/SVG 创意，覆盖 Teaser、Framework 与正文细分图 |
 
 ---
 
-## 核心亮点：`artifact-template-ccfa-framework-ppt`（V2 清新大地色架构）
+## 核心亮点：`artifact-template-ccfa-framework-ppt`（V3 创意解放架构）
 
-放弃端到端 AI 生图抽卡，采用**「六维信息锁定 → 16 套顶会逆向配方卡 → 确定性布局求解 → 原生可编辑 PPTX 编译 → PowerPoint 渲染五门禁闭环」**：
+核心理念：**「高审美护栏 + 零构图牢笼 + 100% 原生可编辑交付」**：
 
-- **100% 原生可编辑**：圆角模块、建筑感外框、Token 轨道条、权值矩阵、微透明梯形放大桥与正交小号箭头全部生成为原生 PowerPoint 矢量对象，投稿前在 PPT 里点两下即可改字调框。
+- **双轨自由构图（拒绝死板模板牢笼）**：默认推荐**自由定制创作流**——直接发挥基座模型在视觉设计、开放式无框画布、贝塞尔曲线、非对称焦点与前端 SVG/Python 矢量上的全部创造力，编写参数化 `python-pptx` 生成原生可编辑科研图；同时保留可选的声明式布局求解器（`layout_solver.py` + `build_pptx.py`）用于规整多栏图或快速白模。
 - **Color Hunt 大地色学术色板 + 实时搜色**：内置 6 套精选自 [Color Hunt · Earth](https://colorhunt.co/palettes/earth) 的低饱和高质感色板，并附 `scripts/colorhunt_palette.py` 支持按任意标签（`earth` / `sage` / `vintage` / `pastel` 等）实时搜色、自动剔除重色/亮艳/撞色并一键适配为学术色板。
-- **真实可视化优先 + 出版级科研矢量**：绝对优先嵌入真实观测帧/热力图/轨迹（附 `filmstrip` / `ghost-overlay` 真实帧合成工具）；对抽象数学/物理机制提供 `scripts/svg_visuals.py` 程序化矢量引擎（连续流场、3D 高斯点云、12×12 注意力热力图、蒙特卡洛轨迹束等，同步输出 `.svg` 与 600 DPI `.png`）。
-- **呼吸间距双界门禁与 5 项 Visual QA**：`scripts/visual_qa.py` 自动检测字号预算（≤4 档）、零重叠穿模、容器尾空洞/过紧（呼吸间距 8–14pt 黄金区间）、鲜艳度饱和度红线及元素保真度。
+- **真实可视化绝对优先 + 出版级科研矢量**：绝对优先嵌入真实观测帧/热力图/点云/轨迹（附 `filmstrip` / `ghost-overlay` 真实帧合成工具）；抽象数学/物理机制鼓励用 Python/SVG 绘制高密度出版级矢量（参见 `scripts/svg_visuals.py`），严禁简笔画涂鸦。
+- **无布局耦合的真渲染质检**：`scripts/visual_qa.py` 支持任意自由编写的 `.pptx`，自动通过本机 PowerPoint COM（或 LibreOffice）导出 2400px 高清图与 180mm 印刷缩图，只拦真硬伤（文字溢出/极小字/亮艳重暗色违例），把高级构图美感与创意精修交由模型亲眼看图完成。
 
 ### 内置 Color Hunt 大地色板预览
 
@@ -58,7 +58,7 @@ cp -r trantor-ccfa-skill/skills/* ~/.gemini/config/skills/
 
 ### 2. PPT 科研绘图脚本依赖
 
-文字写作类 4 个技能开箱即用，无需额外依赖；`artifact-template-ccfa-framework-ppt` 的 Python 工程流水线需要：
+文字写作类 4 个技能开箱即用，无需额外依赖；`artifact-template-ccfa-framework-ppt` 的 Python 工具积木需要：
 
 ```bash
 pip install python-pptx matplotlib pillow numpy
@@ -75,14 +75,12 @@ pip install python-pptx matplotlib pillow numpy
 # 1) 实时从 Color Hunt 搜色并自动滤除重色/撞色
 python skills/artifact-template-ccfa-framework-ppt/scripts/colorhunt_palette.py search --tag earth --top 6 --preview work/candidates.png
 
-# 2) 确定性布局求解（含呼吸间距与空壳预检）
+# 2) 渲染任意原生 PPTX 高清图 + 180mm 印刷缩图 + 缺陷自检（无布局耦合）
+python skills/artifact-template-ccfa-framework-ppt/scripts/visual_qa.py --pptx work/figure.pptx --out-dir work/qa_out
+
+# 3) （可选）若采用声明式快速搭建路线
 python skills/artifact-template-ccfa-framework-ppt/scripts/layout_solver.py --spec work/figure_spec.json --out work/layout_solved.json
-
-# 3) 编译为 100% 原生可编辑 PPTX（加 --wireframe 可先出黑细边白模）
 python skills/artifact-template-ccfa-framework-ppt/scripts/build_pptx.py --layout work/layout_solved.json --out work/figure.pptx
-
-# 4) 渲染高清 PNG + 180mm 印刷缩图 + 5 项硬性门禁质检
-python skills/artifact-template-ccfa-framework-ppt/scripts/visual_qa.py --pptx work/figure.pptx --layout work/layout_solved.json --out-dir work/qa_out
 ```
 
 ---

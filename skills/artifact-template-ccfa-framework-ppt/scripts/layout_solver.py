@@ -416,21 +416,7 @@ def _preflight_checks(nodes: List[Dict[str, Any]], font_tiers: Dict[str, float])
                     "detail": f"Formula container '{n['id']}' height {b['h']:.1f}pt leaves large vertical dead-space (content ~{est_h:.1f}pt). Set explicit tight height_pt.",
                 })
 
-    # 2. Sibling stage chrome consistency check (规矩检查)
-    stages_by_depth: Dict[int, set] = {}
-    for n in nodes:
-        if n["type"] == "stage":
-            hs = n.get("header_style", "architectural")
-            stages_by_depth.setdefault(n["depth"], set()).add(hs)
-    for d, styles in stages_by_depth.items():
-        if len(styles) > 1:
-            warnings.append({
-                "code": "MIXED_STAGE_CHROME",
-                "node": f"depth_{d}_stages",
-                "detail": f"Sibling stages at depth {d} mix inconsistent header styles: {sorted(styles)}. Unify stage chrome for architectural discipline.",
-            })
-
-    # 2b. Breathing-spacing & trailing-void audit on every stage/container (既不过大空洞，也不过紧贴边)
+    # 2. Breathing-spacing & trailing-void hint on every stage (optional layout helper)
     for n in nodes:
         lm = n.get("_layout_metrics")
         if not lm:
@@ -440,41 +426,20 @@ def _preflight_checks(nodes: List[Dict[str, Any]], font_tiers: Dict[str, float])
         eff_gap = float(lm.get("eff_gap", 10.0))
         total_end_space = pad_end + tv
         if n["type"] == "stage":
-            if tv > 10.0 or total_end_space > max(22.0, lm.get("pad_start", 10.0) + 12.0):
+            if tv > 12.0 or total_end_space > max(24.0, lm.get("pad_start", 10.0) + 14.0):
                 warnings.append({
                     "code": "STAGE_TRAILING_VOID",
                     "node": n["id"],
-                    "detail": f"Stage '{n['id']}' has {total_end_space:.1f}pt empty band at trailing edge (pad={pad_end:.1f}pt + leftover={tv:.1f}pt). Tighten canvas height by ~{tv:.0f}pt or make a child flexible so breathing stays 8-16pt.",
+                    "detail": f"Stage '{n['id']}' has {total_end_space:.1f}pt empty band at trailing edge (pad={pad_end:.1f}pt + leftover={tv:.1f}pt). Consider tightening canvas height by ~{tv:.0f}pt.",
                 })
-            if pad_end < 6.0:
+            if pad_end < 5.0:
                 warnings.append({
                     "code": "BREATHING_TOO_TIGHT",
                     "node": n["id"],
-                    "detail": f"Stage '{n['id']}' trailing padding {pad_end:.1f}pt is cramped (min breathing 6pt, golden 8-14pt).",
-                })
-            if eff_gap < 5.5:
-                warnings.append({
-                    "code": "BREATHING_TOO_TIGHT",
-                    "node": n["id"],
-                    "detail": f"Stage '{n['id']}' child gap {eff_gap:.1f}pt is too tight (min 6pt).",
-                })
-            elif eff_gap > 22.0:
-                warnings.append({
-                    "code": "GAP_TOO_WIDE",
-                    "node": n["id"],
-                    "detail": f"Stage '{n['id']}' child gap {eff_gap:.1f}pt is too loose (max breathing 20pt).",
+                    "detail": f"Stage '{n['id']}' trailing padding {pad_end:.1f}pt may feel cramped.",
                 })
 
-    # 3. Badge icon restraint check (克制徽标检查)
-    badge_nodes = [n["id"] for n in nodes if n.get("badge_icon")]
-    if len(badge_nodes) > 3:
-        warnings.append({
-            "code": "BADGE_CLUTTER",
-            "node": ",".join(badge_nodes),
-            "detail": f"{len(badge_nodes)} corner badge icons detected (recommended <= 3). Reserve badges for high-signal parameter states (frozen/trainable/lock).",
-        })
-
-    # 4. Leaf-to-leaf bounding-box overlap detection
+    # 3. Leaf-to-leaf bounding-box overlap detection
     for i in range(len(leaves)):
         a = leaves[i]["bbox"]
         for j in range(i + 1, len(leaves)):
