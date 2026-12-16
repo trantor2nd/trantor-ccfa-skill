@@ -65,7 +65,7 @@ def _render_matplotlib(
     expr: str,
     out_path: Path,
     fontsize: float = 13.0,
-    color: str = "#26303B",
+    color: str = "#000000",
     dpi: int = 600,
     fontset: str = "stix",
 ) -> Tuple[float, float]:
@@ -98,7 +98,7 @@ def _render_pdflatex(
     expr: str,
     out_path: Path,
     fontsize: float = 13.0,
-    color: str = "#26303B",
+    color: str = "#000000",
     dpi: int = 600,
 ) -> Tuple[float, float]:
     pdflatex = shutil.which("pdflatex")
@@ -169,7 +169,7 @@ def render_latex(
     expr: str,
     out_path: str | Path,
     fontsize: float = 13.0,
-    color: str = "#26303B",
+    color: str = "#000000",
     dpi: int = 600,
     engine: str = "auto",
 ) -> Dict[str, object]:
@@ -195,7 +195,7 @@ def render_latex_cached(
     expr: str,
     cache_dir: str | Path,
     fontsize: float = 13.0,
-    color: str = "#26303B",
+    color: str = "#000000",
     dpi: int = 600,
     engine: str = "auto",
 ) -> Dict[str, object]:

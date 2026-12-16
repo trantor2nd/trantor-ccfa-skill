@@ -29,13 +29,13 @@ def load_palette(palette_name: str = "earth_sage_sand") -> Dict[str, Any]:
     return pals.get(palette_name, pals[data["default_palette"]])
 
 
-def _apply_clean_style(font_family: str = "Arial", ink: str = "#26303B"):
+def _apply_clean_style(font_family: str = "Arial", ink: str = "#111111"):
     plt.rcParams["font.sans-serif"] = [font_family, "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
-    plt.rcParams["text.color"] = ink
-    plt.rcParams["axes.labelcolor"] = ink
-    plt.rcParams["xtick.color"] = "#5A6B7C"
-    plt.rcParams["ytick.color"] = "#5A6B7C"
+    plt.rcParams["text.color"] = "#111111"
+    plt.rcParams["axes.labelcolor"] = "#111111"
+    plt.rcParams["xtick.color"] = "#111111"
+    plt.rcParams["ytick.color"] = "#111111"
 
 
 def _render_bar(spec: Dict[str, Any], pal: Dict[str, Any], out_path: Path, dpi: int):
@@ -92,7 +92,7 @@ def _render_bar(spec: Dict[str, Any], pal: Dict[str, Any], out_path: Path, dpi: 
                     fontweight="bold" if s.get("highlight", False) else "normal",
                 )
 
-    # Optional delta badges (e.g. [{"cat_index": 0, "text": "+12.4%", "y": 82}])
+    # Optional clean delta annotations (plain crisp black text — NO AI pill bubble boxes!)
     for badge in spec.get("delta_badges", []):
         cx = badge["cat_index"]
         by = badge["y"]
@@ -102,15 +102,9 @@ def _render_bar(spec: Dict[str, Any], pal: Dict[str, Any], out_path: Path, dpi: 
             badge["text"],
             ha="center",
             va="center",
-            fontsize=7.2,
+            fontsize=7.4,
             fontweight="bold",
-            color=pal["roles"]["accent"]["text"],
-            bbox=dict(
-                boxstyle="round,pad=0.22,rounding_size=0.3",
-                facecolor=pal["roles"]["accent"]["fill"],
-                edgecolor=pal["roles"]["accent"]["stroke"],
-                linewidth=0.8,
-            ),
+            color="#111111",
             zorder=5,
         )
 

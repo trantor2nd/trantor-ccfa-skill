@@ -1,77 +1,83 @@
 ---
 name: artifact-template-ccfa-framework-ppt
-description: "ccfa_framework_ppt (V3 创意解放架构)。面向 CCF-A 顶会论文（CVPR / NeurIPS / ICML / ACL / RSS / CoRL 等），制作或精修 100% 原生可编辑的 PowerPoint 科研图（首页 Teaser、方法 Framework、正文细分机制/实验图）。只守高审美与学术严谨底线（Color Hunt 大地清新色、真实可视化优先、呼吸间距、原生可编辑），彻底解除死板模板与固定布局牢笼，充分释放基座模型的前端/SVG/视觉创意与自由构图能力。"
+description: "ccfa_framework_ppt (V3.1 审美与创意解放架构)。面向 CCF-A 顶会论文（CVPR / NeurIPS / ICML / ACL / RSS / CoRL 等），制作或精修 100% 原生可编辑的 PowerPoint 科研图（首页 Teaser、方法 Framework、正文细分图）。彻底杜绝 SaaS/AI 味模板套路，只守高审美与学术严谨底线（Color Hunt 大地清新色、纯黑/纯白干净字体、无边框圆角轻盈层次、真实可视化优先、原生可编辑），充分激发基座模型的视觉创意与前端/矢量绘图能力。"
 ---
 
-# ccfa_framework_ppt (V3)
+# ccfa_framework_ppt (V3.1)
 
-核心理念：**「高审美护栏 + 零构图牢笼 + 原生可编辑交付」**。
+核心理念：**「彻底去 AI 味 + 高审美护栏 + 零构图牢笼 + 100% 原生可编辑」**。
 
-不要用僵化的矩形盒子模板捆住手脚，也不要拿端到端 AI 生图糊弄逻辑。充分发挥你在**视觉设计、信息架构、前端 SVG/Canvas 矢量美学与 Python 编程**上的全部创造力，为每一篇论文量身定制**既具 CCF-A 顶会辨识度、又简约清新考究、且在 PowerPoint 中点两下就能改字调框**的原生科研图。
+不要画成“AI 前端仪表盘 / SaaS 网页卡片拼盘”，也不要用僵化的描边套娃方框捆住手脚。充分发挥你在**视觉艺术指导、空间叙事、前端/矢量图形美学与真实数据可视化**上的全部创造力，做出**一眼像顶会 Oral 论文作者亲手雕琢、简约清新高级、且在 PowerPoint 中点两下就能改字调框**的科研图。
 
 ---
 
-## 一、 只守 4 条高审美与科学底线（其余构图完全自由）
+## 一、 去 AI 味铁律（以下 6 类廉价 AI 画法一律严禁！）
 
-1. **配色考究清新（告别重色、撞色、亮艳色与廉价特效）**：
-   - 优先使用 [Color Hunt Earth 大地色板](references/palettes.json)（[色卡预览](assets/palettes_preview.png)）：`earth_sage_sand`（默认）、`earth_slate_olive`、`earth_eucalyptus_mist`、`earth_fjord_oat`、`earth_linen_taupe`、`earth_sage_terracotta`；
-   - 想探索更多自然色系（`sage`、`vintage`、`pastel`、`coffee`、`grey`、`warm`、`cold` 等），随时运行 `scripts/colorhunt_palette.py search --tag <tag> --top 6 --preview work/ch.png` 实时抓取并自动滤除重色/亮艳/撞色；
-   - 浅纸感底色 + 沉稳深墨描边与柔和炭灰字；**严禁**大面积深重底块、荧光高饱和色、红绿/黄蓝生硬撞色、PPT 阴影/3D 棱台/粗黑边框；同篇论文跨图共享同一色板，所有迷你图表与插画同源着色。
-2. **真实可视化绝对优先 + 高精度定制矢量（严禁空盒与简笔画）**：
-   - **Tier 1（绝对首选）**：论文已有真实真机/仿真视频帧、特征热力图、注意力图、点云/深度/分割结果或实测数据时，**直接嵌入真实可视化**（可用 `scripts/svg_visuals.py` 的 `filmstrip` / `ghost-overlay` 快速拼帧带或合成运动残影）；
-   - **Tier 2（抽象机制专属高精度矢量）**：需要表现流场、概率分布、3D 高斯点云、注意力矩阵、轨迹束、空间几何或领域专属隐喻（相机视锥、机械臂运动学、拓扑网络、芯片/GPU 流水线等）时，**鼓励直接用 Python（Matplotlib/SVG）或前端 SVG/HTML 编写本论文专属的出版级精细矢量图**，输出 600 DPI 透明 PNG 嵌入 PPTX（可参考 [svg_visuals.py](scripts/svg_visuals.py) 与 [原语预览](assets/svg_motifs_preview.png)，但绝不局限于内置原语，更严禁粗糙简笔画）；
-   - **Tier 3（仅 Teaser 确缺实拍时）**：局部可调用拟真图像生成并抠图嵌入，须明确标为示意。
-3. **呼吸间距与印刷可读性**：
-   - 空间疏密有节奏、主次分明：既不挤成一团压字，也不留无意义的空壳大白带；
-   - 按论文双栏通栏（约 `180mm`，画布如 `960×340–480 pt`）或单栏（约 `85mm`）直接定制 PPT 页面尺寸，**不在 16:9 空白页里随便画一块**；缩至真实论文栏宽后正文与公式清晰易读。
+这些是实测中最容易让科研图“一眼 AI、显得廉价死板”的典型病灶，**一票否决，绝对不准画**（详见 [避坑红线](references/anti-patterns.md)）：
+
+1. **禁止大方框右上角贴小方框/胶囊标数值**：严禁在卡片/面板右上角放一个带底色的小方框标 `0.0%`、`10.0%`、`72.0%` 这类数值徽标。
+2. **禁止标题/文字正下方画通栏横线（`<hr>` 分隔线）**：不要在 `(a) Title` 正下方拉一根细灰横线——靠干净的留白和字重建立层级，不要用网页卡片分隔线。
+3. **禁止 SaaS 仪表盘 KPI 统计卡片**：严禁画“小方框左侧两行小字 + 右侧超大加粗数字”（如 `LIBERO-PRO +2.1 vs. π0.5 | 55.3%`）这种 BI 看板卡片，更不要把柱图里已经有的数字再重复做一排 KPI 卡！
+4. **禁止超粗黑体（Black/ExtraBold）、禁止彩色花字、禁止淡色小字**：
+   - 字重**只用标准 Regular 与 PowerPoint 标准单级 Bold**，严禁 `Arial Black` / `ExtraBold` / `Heavy`（800–900 字重）这种臃肿特粗字；
+   - 文字颜色**极度克制**：浅底统一用**纯黑 `#000000`（或极深近黑 `#111111`）**，深色底块用**纯白 `#FFFFFF`**；严禁满屏蓝字、绿字、褐字乱配色；
+   - **严禁淡灰/淡蓝小字（如 `#6E859B`、`#8A99A8`）做堆叠式“防御性解释副标题”**！值得写的字就用清晰的纯黑写好，凑数的防御性小字直接删掉！
+5. **拒绝机械“描边方框套娃”，有框与无框灵活搭配**：不要把外框、行框、模块框、文字框、图注框从头到尾全套上边框线（满眼方框显得死板沉重），也**不是一刀切完全不要框**——该用细框界定清晰结构时自然用框，适合轻盈分组的区块灵活采用**无边框柔和浅色圆角矩形**或开放纯白留白，有虚有实、层次通透！
+6. **禁止简陋、死板、低信息量的“简笔画 SVG”**：严禁拿“一根虚线弧 + 一个圆圈标 Target”或“一个扁平三角形 + 一根虚线 + 两个圆点”这种偷懒简笔画充当原理图！
+
+---
+
+## 二、 如何真正激发高级审美与创意（核心创作心法）
+
+1. **真实可视化绝对优先，把机制直接叠在真实画面上！**
+   - **Tier 1（最高级）**：论文有真实机器人/仿真渲染帧、深度图、注意力热力图、点云或实测轨迹时，**直接用真实视觉画面**！更进一步，**直接把 3D 视锥、光路、候选轨迹、成功/失败抓取姿态叠加标注在真实渲染图上**，信息量与惊艳度瞬间碾压空白框里的简笔画！（可用 `scripts/svg_visuals.py` 的 `filmstrip` / `ghost-overlay` 做帧带或透明运动残影）。
+   - **Tier 2（抽象机制高密度出版级插画）**：确实没有实拍的数学/几何机制（如双目视差几何、流匹配向量场、3D 高斯椭球点云、高密度热力矩阵、空间结构拆解），用 **Python / 定制 SVG** 画出具备**真实空间透视、精致细节、丰富信息密度与层次感**的科研插画（绝不是 3 条线 2 个圆的简笔画！）。
+   - **Tier 3（仅 Teaser 缺实拍时）**：局部可生成高质感 3D/概念插图并抠图嵌入，须明确标为示意。
+2. **配色考究清新（Color Hunt 大地色系 + 零重色撞色亮艳）**：
+   - 优先从 [Color Hunt Earth 大地色板](references/palettes.json)（[色卡预览](assets/palettes_preview.png)）选一：`earth_sage_sand`（默认）、`earth_slate_olive`、`earth_eucalyptus_mist`、`earth_fjord_oat`、`earth_linen_taupe`、`earth_sage_terracotta`；
+   - 想探索更多自然色系（`sage`、`vintage`、`pastel`、`coffee`、`grey`、`warm`、`cold` 等），运行 `scripts/colorhunt_palette.py search --tag <tag> --top 6 --preview work/ch.png` 实时抓取并滤除重色/亮艳/撞色；
+   - 柔和浅纸感色面（可无边框！）+ 克制主辅色呼应；**严禁**大面积深藏青/深红重色块、亮艳荧光色、撞色与 PPT 投影/3D 特效；迷你图表严格同源着色且**不画臃肿气泡胶囊**，数字简洁干净。
+3. **构图完全开放，像艺术总监一样排布视觉重心**：
+   - 打破“左三行卡片 + 右柱图 + 底排小图”的机械套路！根据论文核心卖点自由构图：开放无框白底 + 无边框浅色圆角色块岛屿 + 跨越式视觉焦点 + 优雅贝塞尔曲线/环形流 + 真实场景视觉主舞台；
+   - 严守**呼吸间距**（不挤成一团，也不挂空壳大白带），按论文通栏（`180mm`，如 `960×340–480 pt`）或单栏（`85mm`）精确设定 PPT 页面尺寸。
 4. **科学保真与 100% 原生可编辑**：
-   - 对齐论文六类对象（研究领域、科学问题、难点、解决理念、架构名、技术名n）与 Method 符号、残差/梯度/反馈路径、实测数据；缺失证据如实留空或询问作者，绝不编造；
-   - 主架构模块、外框/分区、标题、标签、箭头尽量保持为 **PowerPoint 原生可编辑对象**（按语义命名形状），确保投稿前随时可在 PPT 中直接改字、微调位置与换色；复杂数学公式用 `scripts/latex_renderer.py` 输出 600 DPI 透明图元。
+   - 对齐论文六类对象与 Method 符号、核心路径与实测数据，不编造不漏线；
+   - 模块、无边框色块、标题、标注与箭头均为 PowerPoint 原生可编辑对象；复杂数学公式用 `scripts/latex_renderer.py` 输出 600 DPI 透明图元（纯黑墨色）。
 
 ---
 
-## 二、 构图完全自由 · 双轨实现路线（按需选用，绝不强套模板）
+## 三、 双轨实现路线与敏捷自检
 
-以下历史案例与构图分类仅为**灵感参考**，**绝不是必须套用的固定模具**——大胆根据论文核心创新设计最直观、最有记忆点的空间表达（开放式无框画布、非对称视觉重心、跨塔共享融合桥、环形闭环、悬浮条带、宏微观展开、优雅弧线/贝塞尔引导线、编辑杂志排版皆可自由发挥）：
+- 构图灵感参考（**非强制模板，鼓励打破与独创**）：[Teaser 灵感集](references/teaser-archetypes.md) · [Framework 灵感集](references/framework-archetypes.md) · [正文细分图灵感集](references/subfigure-archetypes.md) · [38张顶会逆向笔记](references/gallery-reverse-engineering.md)
 
-- 灵感参考库（按需翻阅，自由混搭或打破）：[Teaser 灵感集](references/teaser-archetypes.md) · [Framework 灵感集](references/framework-archetypes.md) · [正文细分图灵感集](references/subfigure-archetypes.md) · [38张顶会逆向笔记](references/gallery-reverse-engineering.md) · [避坑红线](references/anti-patterns.md)
+### 路线 A · 自由定制创作流（默认首选 · 创意上限最高）
+1. 先锁定论文核心主张、真实可视化素材路径与数据表（缺项简短确认，不走繁琐官僚流程）。
+2. 直接编写干净、参数化的 **`python-pptx` 脚本**，自由组合**无边框柔和圆角矩形**、开放留白、原生细线/曲线箭头、清晰纯黑排版，并结合定制 Python/SVG 高精插画、真实帧叠加图、`latex_renderer.py` 公式与 `chart_renderer.py` 迷你图表，生成 100% 原生可编辑 `.pptx`。
 
-### 路线 A · 自由定制创作流（默认推荐 · 创意上限最高）
-最适合发挥基座模型的前端布局与矢量美术能力：
-1. **构思独特视觉叙事**：用 1 句话定清读者 5 秒内要懂的核心洞察，为本文核心创新设计最具辨识度的空间隐喻（如双流交汇、局部放大透视、开放式主干+Token 轨道、对比双轨+视觉焦点等）。
-2. **自由编写定制 `python-pptx` 生成脚本**：用清晰的参数化变量管理对齐基准、留白呼吸与锚点，自由组合原生形状、曲线/正交箭头、无框排版、半透明遮罩/梯形桥、精致角标；需要复杂局部视觉/插画/热力图/图表时，直接用 **Python 矢量绘图、定制 SVG 或前端 HTML/SVG 渲染**为高精透明 PNG 无缝拼入原生 PPTX。
-3. **随需复用工具积木**：直接调用 `scripts/latex_renderer.py`（公式）、`scripts/chart_renderer.py`（同色系迷你图）、`scripts/colorhunt_palette.py`（Color Hunt 搜色/适配）、`scripts/svg_visuals.py`（真实帧带/残影/高精科研矢量）与 `assets/academic_icons/`（按需点缀，克制使用）。
+### 路线 B · 声明式快速搭建流（仅适合规整多栏图 / 快速白模）
+需要快速搭规整多栏骨架或白模时，可选用 `scripts/layout_solver.py` → `scripts/build_pptx.py`（支持 `borderless: true` 无边框圆角与 `--wireframe`）；**一旦发现框格限制创意，立即切回路线 A**。
 
-### 路线 B · 声明式快速搭建流（适合规整多栏阶段图 / 快速白模）
-若当前图本身是清晰的多栏阶段流或作者希望先快速审阅结构白模，可选用 `scripts/layout_solver.py` → `scripts/build_pptx.py`（支持 `--wireframe` 白模模式），但**一旦发现 `hbox`/`vbox` 限制了构图创意，立即切回路线 A 自由定制**！
-
----
-
-## 三、 敏捷工作流与视觉自检闭环
-
-1. **信息核对（轻量化）**：通读论文 Abstract / Method / 实验表，确认核心主张、关键符号、真实图片路径与数据；若核心拓扑或实测数据有缺口先简短向作者确认，不强制走繁琐的多轮选图官僚流程（仅在作者要求先看白模或比较配色时暂停确认）。
-2. **创作与编译**：按路线 A（或路线 B）生成 100% 原生可编辑 `.pptx`。
-3. **真渲染 + 肉眼审美精修（核心闭环，最多 3 轮）**：
-   每次生成 `.pptx` 后，调用 `scripts/visual_qa.py` 通过本机 PowerPoint COM（或 LibreOffice）导出 2400px 高清 `slide-1.png` 与 `paper-preview-180mm.png`：
-   ```powershell
-   python scripts/visual_qa.py --pptx work/figure.pptx --out-dir work/qa_r1
-   ```
-   - **脚本只拦真硬伤**：文本溢出截断、亮艳荧光/重暗泥色违例、明显重叠穿字；不再用死板的框型/徽标/留白硬规则否决优秀创意构图。
-   - **亲自看图做高级审美判断**：直接读取 `slide-1.png` 和 `paper-preview-180mm.png`，像顶会艺术总监一样审视——视觉焦点够不够突出？有没有多余方框可以去掉让画面更通透？连接关系顺不顺眼？呼吸间距舒不舒服？缩到论文栏宽清不清晰？发现瑕疵立即定向微调，直至惊艳。
+### 真渲染 + 肉眼“去 AI 味”审美精修（最多 3 轮）
+每次生成 `.pptx` 后，调用 `scripts/visual_qa.py` 通过 PowerPoint COM（或 LibreOffice）导出 2400px `slide-1.png` 与 `paper-preview-180mm.png`：
+```powershell
+python scripts/visual_qa.py --pptx work/figure.pptx --out-dir work/qa_r1
+```
+**亲自打开两张渲染图做艺术总监级复核**：
+- 有没有触发任何一条“去 AI 味铁律”（右上角数值小框、标题下横线、左小字右大数 KPI 卡、特粗黑体、花字/淡色小字、满屏描边套框、简陋简笔画 SVG）？
+- 真实可视化是不是足够惊艳、信息密度是否扎实、画面通不通透？
+- 缩到 180mm 印刷预览下字迹与细节是否锐利清晰？发现任何一丝 AI 模板感立即返修！
 
 ---
 
-## 四、 交付与工具速查
-
-- **默认交付**：原生可编辑 `.pptx` + 高清 `slide-1.png` / 紧裁 `content-1.png` + `paper-preview-180mm.png`（需要排版时附矢量 PDF）；图注（Caption）精炼补充因果关系与实验范围，不复读图内标签。
+## 四、 工具与资产速查
 
 | 能力 | 工具 / 资产 |
 | --- | --- |
-| Color Hunt 搜色与大地色板 | `scripts/colorhunt_palette.py` · [palettes.json](references/palettes.json) · [色卡预览](assets/palettes_preview.png) |
-| 600 DPI 透明 LaTeX 公式 | `scripts/latex_renderer.py`（STIX + 本地 `pdflatex` 自动切换） |
-| 同色系迷你图表（柱/线/雷达/甘特） | `scripts/chart_renderer.py` |
-| 真实帧带/残影合成 & 科研矢量参考 | `scripts/svg_visuals.py` · [预览](assets/svg_motifs_preview.png) |
-| 可选声明式快速布局与编译 | `scripts/layout_solver.py` · `scripts/build_pptx.py`（非强制） |
-| PowerPoint 渲染与缺陷质检 | `scripts/visual_qa.py` · `scripts/render_reference.ps1` |
-| 细线状态微图标（按需克制使用） | [assets/academic_icons/](assets/academic_icons/preview.png) |
-| 视觉与避坑参考 | [视觉美学指南](references/visual-system.md) · [避坑红线](references/anti-patterns.md) · [选色指南](references/color-selection.md) |
+| Color Hunt 实时搜色与大地色板 | `scripts/colorhunt_palette.py` · [palettes.json](references/palettes.json) · [色卡预览](assets/palettes_preview.png) |
+| 600 DPI 透明 LaTeX 公式 | `scripts/latex_renderer.py`（纯黑墨色，STIX + `pdflatex` 自动切换） |
+| 清新同色系迷你图表 | `scripts/chart_renderer.py`（纯黑标注，无气泡胶囊） |
+| 真实帧带/残影合成 & 高精科研矢量 | `scripts/svg_visuals.py` · [预览](assets/svg_motifs_preview.png) |
+| 可选声明式快速布局与编译 | `scripts/layout_solver.py` · `scripts/build_pptx.py`（支持 `borderless: true`） |
+| PowerPoint 渲染与去 AI 味质检 | `scripts/visual_qa.py` · `scripts/render_reference.ps1` |
+| 细线状态微图标（按需极克制使用） | [assets/academic_icons/](assets/academic_icons/preview.png) |
+| 美学与避坑文档 | [视觉美学指南](references/visual-system.md) · [去 AI 味避坑红线](references/anti-patterns.md) · [选色指南](references/color-selection.md) |

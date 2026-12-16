@@ -363,18 +363,20 @@ def build_pptx(solved: Dict[str, Any], out_path: Path, wireframe: bool = False, 
             if hstyle == "dashed":
                 outer.line.dash_style = MSO_LINE_DASH_STYLE.DASH
         else:
-            bg_fill = n.get("bg_fill", "#FFFFFF" if hstyle in ("architectural", "stripe", "top_rule") else pal["stage_bg"])
+            bg_fill = n.get("bg_fill", pal["stage_bg"] if n.get("borderless", False) else ("#FFFFFF" if hstyle in ("architectural", "stripe", "top_rule") else pal["stage_bg"]))
             outer.fill.solid()
             outer.fill.fore_color.rgb = rgb(bg_fill)
-            # Architectural restraint: use composed stage border (neutral stone/slate unless role explicitly colored)
-            if n.get("border_neutral", False):
-                border_c = pal["stage_border"]
+            if n.get("borderless", False):
+                outer.line.fill.background()
             else:
-                border_c = pal["stage_border"] if hstyle in ("dashed", "minimal") else rc["stroke"]
-            outer.line.color.rgb = rgb(border_c)
-            outer.line.width = Pt(0.95)
-            if hstyle == "dashed":
-                outer.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+                if n.get("border_neutral", False):
+                    border_c = pal["stage_border"]
+                else:
+                    border_c = pal["stage_border"] if hstyle in ("dashed", "minimal") else rc["stroke"]
+                outer.line.color.rgb = rgb(border_c)
+                outer.line.width = Pt(0.95)
+                if hstyle == "dashed":
+                    outer.line.dash_style = MSO_LINE_DASH_STYLE.DASH
         disable_shadow(outer)
 
         if title:
@@ -468,13 +470,18 @@ def build_pptx(solved: Dict[str, Any], out_path: Path, wireframe: bool = False, 
                 sh.line.color.rgb = rgb("#333333")
                 sh.line.width = Pt(0.9)
             else:
-                fill_hex = "#FFFFFF" if style in ("sub_op", "dashed_box") else rc["fill"]
+                is_dark = bool(n.get("dark_fill", False))
+                is_borderless = bool(n.get("borderless", style == "borderless"))
+                fill_hex = rc["stroke"] if is_dark else ("#FFFFFF" if style in ("sub_op", "dashed_box") else rc["fill"])
                 sh.fill.solid()
                 sh.fill.fore_color.rgb = rgb(fill_hex)
-                sh.line.color.rgb = rgb(rc["stroke"])
-                sh.line.width = Pt(1.15 if style == "module" else 0.9)
-                if style == "dashed_box":
-                    sh.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+                if is_borderless or is_dark:
+                    sh.line.fill.background()
+                else:
+                    sh.line.color.rgb = rgb(rc["stroke"])
+                    sh.line.width = Pt(1.05 if style == "module" else 0.85)
+                    if style == "dashed_box":
+                        sh.line.dash_style = MSO_LINE_DASH_STYLE.DASH
             disable_shadow(sh)
 
             # Handle optional embedded token_rail inside box
@@ -492,12 +499,13 @@ def build_pptx(solved: Dict[str, Any], out_path: Path, wireframe: bool = False, 
             lines: List[Tuple[str, float, bool, str]] = []
             t_tier = n.get("font_tier", "T2")
             t_bold = n.get("bold", style == "module")
+            txt_color = "#FFFFFF" if (n.get("dark_fill", False) and not wireframe) else "#111111"
             if title:
                 for ln_txt in title.split("\n"):
-                    lines.append((ln_txt, font_tiers[t_tier], t_bold, rc["text"] if not wireframe else "#222222"))
+                    lines.append((ln_txt, font_tiers[t_tier], t_bold, txt_color))
             if subtitle:
                 for ln_txt in subtitle.split("\n"):
-                    lines.append((ln_txt, font_tiers["T3"], False, pal["muted_ink"] if not wireframe else "#555555"))
+                    lines.append((ln_txt, font_tiers["T3"], False, txt_color))
 
             if lines:
                 mt = (rail_h + 2.0) if (rail and rail.get("position") == "top") else 3.0

@@ -14,13 +14,15 @@
 | [`skills/ccfa-paper-abstract`](skills/ccfa-paper-abstract/SKILL.md) | CCF-A 英文单段摘要起草与压缩 | 严格承接六类对象与架构/技术命名的单段英文摘要 |
 | [`skills/ccfa-paper-introduction`](skills/ccfa-paper-introduction/SKILL.md) | CCF-A 三段式英文引言撰写与对齐 | 展开科学问题、难点、解决理念与技术主线的三段式引言 |
 | [`skills/ccfa-paper-contribution`](skills/ccfa-paper-contribution/SKILL.md) | CCF-A 贡献列表提炼 | 3–4 条英文贡献列表（支持 Markdown / LaTeX `enumerate` 模板） |
-| [`skills/artifact-template-ccfa-framework-ppt`](skills/artifact-template-ccfa-framework-ppt/SKILL.md) | **CCF-A 原生可编辑 PPTX 科研绘图（V3 创意解放架构）** | 只守高审美与科学底线，彻底解除死板模板牢笼，释放基座模型自由构图与前端/SVG 创意，覆盖 Teaser、Framework 与正文细分图 |
+| [`skills/artifact-template-ccfa-framework-ppt`](skills/artifact-template-ccfa-framework-ppt/SKILL.md) | **CCF-A 原生可编辑 PPTX 科研绘图（V3.1 审美与创意解放架构）** | 只守高审美与科学底线，彻底解除死板模板牢笼，释放基座模型自由构图与前端/SVG 创意，覆盖 Teaser、Framework 与正文细分图 |
 
 ---
 
-## 核心亮点：`artifact-template-ccfa-framework-ppt`（V3 创意解放架构）
+## 核心亮点：`artifact-template-ccfa-framework-ppt`（V3.1 审美与创意解放架构）
 
-核心理念：**「高审美护栏 + 零构图牢笼 + 100% 原生可编辑交付」**：
+核心理念：**「彻底去 AI 味 + 高审美护栏 + 零构图牢笼 + 100% 原生可编辑交付」**：
+
+- **铁腕去 AI 味（封杀 SaaS/网页卡片套路）**：严禁大方框右上角贴数值小方框、标题下通栏 `<hr>` 横线、左小字右大数 KPI 卡片、特粗黑体与淡色防御性小字；文字统一纯黑/纯白 + 单级标准加粗，有框与无边框圆角矩形灵活搭配，严禁粗糙简笔画 SVG。
 
 - **双轨自由构图（拒绝死板模板牢笼）**：默认推荐**自由定制创作流**——直接发挥基座模型在视觉设计、开放式无框画布、贝塞尔曲线、非对称焦点与前端 SVG/Python 矢量上的全部创造力，编写参数化 `python-pptx` 生成原生可编辑科研图；同时保留可选的声明式布局求解器（`layout_solver.py` + `build_pptx.py`）用于规整多栏图或快速白模。
 - **Color Hunt 大地色学术色板 + 实时搜色**：内置 6 套精选自 [Color Hunt · Earth](https://colorhunt.co/palettes/earth) 的低饱和高质感色板，并附 `scripts/colorhunt_palette.py` 支持按任意标签（`earth` / `sage` / `vintage` / `pastel` 等）实时搜色、自动剔除重色/亮艳/撞色并一键适配为学术色板。

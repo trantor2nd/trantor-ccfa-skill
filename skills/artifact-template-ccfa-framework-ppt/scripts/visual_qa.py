@@ -106,13 +106,27 @@ def check_typography_and_overflow(pptx_path: Path) -> Dict[str, Any]:
             continue
         max_fs = 12.0
         min_fs = 999.0
+        heavy_fonts = ("black", "extrabold", "heavy", "impact", "ultra")
         for p in sh.text_frame.paragraphs:
             for r in p.runs:
-                if r.text.strip() and r.font.size is not None:
+                if not r.text.strip():
+                    continue
+                if r.font.size is not None:
                     fs = round(r.font.size.pt, 1)
                     font_sizes.add(fs)
                     max_fs = max(max_fs, fs)
                     min_fs = min(min_fs, fs)
+                if r.font.name and any(hf in r.font.name.lower() for hf in heavy_fonts):
+                    hard_issues.append(f"Shape '{sh.name}' uses overly heavy font '{r.font.name}'; use standard Regular or single Bold only.")
+                try:
+                    if r.font.color is not None and r.font.color.type == 1 and r.font.color.rgb is not None:
+                        rgb_val = r.font.color.rgb
+                        lum = (0.299 * rgb_val[0] + 0.587 * rgb_val[1] + 0.114 * rgb_val[2]) / 255.0
+                        # Flag washed-out faded mid-light gray/colored text (excluding pure white on dark fills)
+                        if 0.42 < lum < 0.90:
+                            hints.append(f"Shape '{sh.name}' has faded/colored text (#{rgb_val}); prefer crisp black (#000000/#111111) on light backgrounds or white on dark fills.")
+                except Exception:
+                    pass
 
         # Check readability when scaled to 180mm double-column width (~510pt)
         if min_fs < 999.0:

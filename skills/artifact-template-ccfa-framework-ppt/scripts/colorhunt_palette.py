@@ -159,17 +159,17 @@ def _make_role_from_hex(base_hex: str, is_neutral: bool = False) -> Dict[str, st
     if is_neutral:
         fill = hsv_to_hex(h, min(s, 0.05), max(0.95, min(0.97, v)))
         stroke = hsv_to_hex(h, min(s, 0.10), 0.60)
-        text = hsv_to_hex(h, min(s, 0.10), 0.24)
+        text = "#111111"
         token = hsv_to_hex(h, min(s, 0.07), 0.86)
         return {"fill": fill, "stroke": stroke, "text": text, "token": token}
 
-    # Paper-tint fill (whisper light), composed deep stroke, high-contrast ink text, soft token
+    # Paper-tint fill (whisper light), composed deep stroke, crisp black text (zero rainbow/faded text)
     fill_s = max(0.04, min(0.11, s * 0.32))
     fill = hsv_to_hex(h, fill_s, 0.955)
     stroke_s = max(0.14, min(0.42, s * 0.92))
     stroke_v = max(0.36, min(0.58, v if 0.36 <= v <= 0.58 else (0.50 if v > 0.58 else 0.42)))
     stroke = hsv_to_hex(h, stroke_s, stroke_v)
-    text = hsv_to_hex(h, min(0.46, stroke_s * 1.08), max(0.24, min(0.34, stroke_v * 0.62)))
+    text = "#111111"
     token = hsv_to_hex(h, max(0.08, min(0.26, s * 0.60)), 0.82)
     return {"fill": fill, "stroke": stroke, "text": text, "token": token}
 
@@ -208,7 +208,7 @@ def adapt_colorhunt_to_academic(
     sh, ss, sv = hex_to_hsv(stone_raw["hex"])
     stone["fill"] = hsv_to_hex(sh, min(0.09, max(0.04, ss * 0.35)), 0.955)
     stone["stroke"] = hsv_to_hex(sh, min(0.28, max(0.14, ss * 0.75)), 0.58)
-    stone["text"] = hsv_to_hex(sh, min(0.32, max(0.16, ss * 0.85)), 0.31)
+    stone["text"] = "#111111"
     stone["token"] = hsv_to_hex(sh, min(0.22, max(0.08, ss * 0.55)), 0.85)
 
     neutral = _make_role_from_hex(lightest["hex"], is_neutral=True)
@@ -222,8 +222,8 @@ def adapt_colorhunt_to_academic(
     stage_bg = hsv_to_hex(lh, min(0.03, ls), 0.98)
     stage_border = hsv_to_hex(lh, min(0.10, max(0.04, ls)), 0.68)
     stage_header_bg = neutral["fill"]
-    ink = hsv_to_hex(primary_raw["h"], min(0.14, primary_raw["s"] * 0.35), 0.21)
-    muted_ink = hsv_to_hex(primary_raw["h"], min(0.10, primary_raw["s"] * 0.25), 0.41)
+    ink = "#000000"
+    muted_ink = "#1A1A1A"
     connector = hsv_to_hex(primary_raw["h"], min(0.16, primary_raw["s"] * 0.40), 0.33)
 
     chart_series = [
