@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import Rectangle
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 PALETTES_PATH = SKILL_ROOT / "references" / "palettes.json"
@@ -277,20 +277,41 @@ def adapt_colorhunt_to_academic(
     }
 
 
+def _hex_to_gray_hex(h: str) -> str:
+    r, g, b = hex_to_rgb01(h)
+    y = int(round((0.299 * r + 0.587 * g + 0.114 * b) * 255))
+    return f"#{y:02X}{y:02X}{y:02X}"
+
+
+def _gray_luma(h: str) -> float:
+    r, g, b = hex_to_rgb01(h)
+    return 0.299 * r + 0.587 * g + 0.114 * b
+
+
 def render_candidates_sheet(candidates: List[Dict[str, Any]], tag: str, out_path: Path):
+    """Render a clean Swiss / Pantone editorial print specimen (zero rounded SaaS cards or pill chips)."""
     plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Arial"]
     plt.rcParams["axes.unicode_minus"] = False
 
     n = len(candidates)
     cols = 2
     rows = max(1, math.ceil(n / cols))
-    fig, axes = plt.subplots(rows, cols, figsize=(11.6, 2.55 * rows + 0.7), dpi=190)
+    fig, axes = plt.subplots(rows, cols, figsize=(12.2, 2.55 * rows + 0.85), dpi=190)
     fig.patch.set_facecolor("#FFFFFF")
-    plt.subplots_adjust(left=0.025, right=0.975, top=0.90, bottom=0.04, wspace=0.07, hspace=0.24)
-    fig.suptitle(f"Color Hunt '{tag}' Curated Academic Candidates (Filtered for Fresh Low-Saturation CCF-A Style)", fontsize=12.0, fontweight="bold", color="#2D332F", y=0.97)
+    plt.subplots_adjust(left=0.03, right=0.97, top=0.87, bottom=0.04, wspace=0.08, hspace=0.28)
+    fig.text(
+        0.03, 0.945,
+        f"COLOR HUNT '{tag.upper()}' ACADEMIC SPECIMEN",
+        fontsize=12.5, fontweight="bold", color="#000000", ha="left", va="center",
+    )
+    fig.text(
+        0.03, 0.912,
+        "Filtered for fresh low-saturation CCF-A figures — 4-step grayscale luminance strip shown beneath each palette",
+        fontsize=8.2, color="#333333", ha="left", va="center",
+    )
 
     axes_flat = list(axes.flat) if hasattr(axes, "flat") else [axes]
-    roles_order = ["primary", "stone", "neutral", "secondary", "accent"]
+    roles_order = ["neutral", "stone", "primary", "hero", "accent", "deep_anchor"]
 
     for idx, ax in enumerate(axes_flat):
         ax.set_xlim(0, 100)
@@ -300,33 +321,48 @@ def render_candidates_sheet(candidates: List[Dict[str, Any]], tag: str, out_path
             continue
         item = candidates[idx]
         pal = item["adapted"]
-        ax.add_patch(FancyBboxPatch((0.8, 1.5), 98.4, 53.0, boxstyle="round,pad=0,rounding_size=2.0",
-                                    facecolor=pal["stage_bg"], edgecolor=pal["stage_border"], lw=1.1))
-        ax.text(3.2, 49.0, f"[{chr(65 + idx)}] {pal['id']}   (likes: {item['likes']:,} · score: {item['score']:.2f})",
-                fontsize=9.0, fontweight="bold", color=pal["ink"], va="center")
-        ax.text(3.2, 42.8, f"Origin: {'  '.join(item['colors'])}", fontsize=7.2, color=pal["muted_ink"], va="center")
 
+        ax.plot([0, 100], [55.0, 55.0], color="#111111", lw=0.95)
+        ax.text(0.0, 50.0, f"[{chr(65 + idx)}] {pal['id']}", fontsize=9.2, fontweight="bold", color="#000000", va="center")
+        ax.text(0.0, 44.4, f"likes: {item['likes']:,} · score: {item['score']:.2f} · origin: {' '.join(item['colors'])}",
+                fontsize=7.0, color="#333333", va="center")
+
+        ow = 4.6
+        ox0 = 100.0 - len(item["colors"]) * ow
         for j, ch in enumerate(item["colors"]):
-            ax.add_patch(FancyBboxPatch((73.0 + j * 6.0, 41.0), 5.4, 5.2, boxstyle="round,pad=0,rounding_size=0.8",
-                                        facecolor=ch, edgecolor="#B8B4AC", lw=0.4))
+            ax.add_patch(Rectangle((ox0 + j * ow, 46.8), ow, 5.2, facecolor=ch, edgecolor="#FFFFFF", lw=0.4))
 
-        w, gap, x0 = 17.6, 1.6, 2.8
+        sw = 100.0 / len(roles_order)
+        y_color, h_color = 21.0, 19.0
+        y_gray, h_gray = 13.8, 6.2
         for i, rname in enumerate(roles_order):
             r = pal["roles"][rname]
-            x = x0 + i * (w + gap)
-            ax.add_patch(FancyBboxPatch((x, 14.5), w, 22.0, boxstyle="round,pad=0,rounding_size=1.8",
-                                        facecolor=r["fill"], edgecolor=r["stroke"], lw=1.2))
-            for t in range(3):
-                ax.add_patch(FancyBboxPatch((x + 2.2 + t * 4.6, 17.2), 3.7, 4.2, boxstyle="round,pad=0,rounding_size=0.9",
-                                            facecolor=r["token"], edgecolor=r["stroke"], lw=0.6))
-            ax.text(x + w / 2, 31.2, rname, fontsize=7.5, fontweight="bold", color=r["text"], ha="center", va="center")
-            ax.text(x + w / 2, 25.6, r["stroke"], fontsize=6.3, color=r["text"], ha="center", va="center")
+            x = i * sw
+            lbl = "anchor" if rname == "deep_anchor" else rname
+            ec = r["stroke"] if rname == "hero" else "#FFFFFF"
+            lw = 1.35 if rname == "hero" else 0.5
+            ax.add_patch(Rectangle((x, y_color), sw, h_color, facecolor=r["fill"], edgecolor=ec, lw=lw, zorder=3 if rname == "hero" else 2))
+            if rname in ("primary", "hero", "accent"):
+                ax.add_patch(Rectangle((x, y_color + h_color - 1.6), sw, 1.6, facecolor=r["stroke"], edgecolor="none", zorder=4))
+            txt_c = "#FFFFFF" if rname == "deep_anchor" else "#000000"
+            ax.text(x + sw / 2.0, y_color + 12.0, lbl, fontsize=7.4, fontweight="bold", color=txt_c, ha="center", va="center", zorder=5)
+            ax.text(x + sw / 2.0, y_color + 5.8, r["fill"], fontsize=6.2, color=txt_c, ha="center", va="center", zorder=5)
 
-        ax.text(3.2, 7.6, "Chart series:", fontsize=7.1, color=pal["muted_ink"], va="center")
-        for j, ch in enumerate(pal["chart_series"]):
-            ax.add_patch(FancyBboxPatch((21.5 + j * 14.5, 4.7), 12.2, 5.6, boxstyle="round,pad=0,rounding_size=1.0",
-                                        facecolor=ch, edgecolor="none"))
-            ax.text(27.6 + j * 14.5, 7.5, ch, fontsize=5.8, color="#FFFFFF", ha="center", va="center", fontweight="bold")
+            g_hex = _hex_to_gray_hex(r["fill"])
+            luma_pct = int(round(_gray_luma(r["fill"]) * 100))
+            ax.add_patch(Rectangle((x, y_gray), sw, h_gray, facecolor=g_hex, edgecolor="#FFFFFF", lw=0.5, zorder=2))
+            g_txt = "#FFFFFF" if luma_pct < 55 else "#000000"
+            ax.text(x + sw / 2.0, y_gray + h_gray / 2.0, f"Y={luma_pct}%", fontsize=5.8, color=g_txt, ha="center", va="center", zorder=3)
+
+        ax.text(0.0, 6.2, "Chart Series", fontsize=7.0, fontweight="bold", color="#000000", va="center")
+        series = pal["chart_series"]
+        cx0 = 18.0
+        cw = (100.0 - cx0) / len(series)
+        for j, ch in enumerate(series):
+            cx = cx0 + j * cw
+            ax.add_patch(Rectangle((cx, 3.0), cw - 0.8, 6.4, facecolor=ch, edgecolor="none"))
+            c_txt = "#FFFFFF" if _gray_luma(ch) < 0.62 else "#000000"
+            ax.text(cx + (cw - 0.8) / 2.0, 6.2, ch, fontsize=5.8, fontweight="bold", color=c_txt, ha="center", va="center")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=190, facecolor="#FFFFFF")

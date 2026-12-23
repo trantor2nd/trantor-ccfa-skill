@@ -209,7 +209,7 @@ def main():
     parser.add_argument("--expr", required=True, help="LaTeX expression (with or without $...$)")
     parser.add_argument("--out", required=True, help="Output PNG path")
     parser.add_argument("--fontsize", type=float, default=13.0, help="Target font size in pt")
-    parser.add_argument("--color", default="#26303B", help="Ink hex color")
+    parser.add_argument("--color", default="#000000", help="Ink hex color")
     parser.add_argument("--dpi", type=int, default=600, help="Output DPI")
     parser.add_argument("--engine", choices=["auto", "matplotlib", "pdflatex"], default="auto")
     args = parser.parse_args()

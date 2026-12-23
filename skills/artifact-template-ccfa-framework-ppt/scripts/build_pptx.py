@@ -646,22 +646,19 @@ def build_pptx(solved: Dict[str, Any], out_path: Path, wireframe: bool = False, 
                 if pic is not None and n.get("border", True):
                     pic.line.color.rgb = rgb("#CBD5E1")
                     pic.line.width = Pt(0.75)
-            # Optional corner tag badge (e.g. "L1 73.3%")
+            # Optional clean minimal label flush at top-left (NO rounded AI pill badge!)
             if n.get("tag") and not wireframe:
-                rc = resolve_role(pal, n.get("tag_role", "primary"), False)
-                tw = max(38.0, len(n["tag"]) * font_tiers["T4"] * 0.62 + 10.0)
-                th = font_tiers["T4"] + 6.0
-                pill = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x + 4.0), Pt(y + 4.0), Pt(tw), Pt(th))
-                pill.name = f"{n['id']}_tag"
-                set_rounded_adj(pill, 0.25)
-                pill.fill.solid()
-                pill.fill.fore_color.rgb = rgb(rc["fill"])
-                set_fill_alpha(pill, 0.92)
-                pill.line.color.rgb = rgb(rc["stroke"])
-                pill.line.width = Pt(0.75)
-                disable_shadow(pill)
-                configure_text_frame(pill.text_frame, 2, 2, 0, 0)
-                write_paragraphs(pill.text_frame, [(n["tag"], font_tiers["T4"], True, rc["text"])], font_name)
+                tw = max(36.0, len(n["tag"]) * font_tiers["T4"] * 0.62 + 8.0)
+                th = font_tiers["T4"] + 5.0
+                lbl_bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(x), Pt(y), Pt(tw), Pt(th))
+                lbl_bg.name = f"{n['id']}_tag"
+                lbl_bg.fill.solid()
+                lbl_bg.fill.fore_color.rgb = rgb("#FFFFFF")
+                set_fill_alpha(lbl_bg, 0.88)
+                lbl_bg.line.fill.background()
+                disable_shadow(lbl_bg)
+                configure_text_frame(lbl_bg.text_frame, 3, 3, 0, 0)
+                write_paragraphs(lbl_bg.text_frame, [(n["tag"], font_tiers["T4"], True, "#111111")], font_name, PP_ALIGN.LEFT)
             if cap:
                 tb = slide.shapes.add_textbox(Pt(x), Pt(y + img_h + 1.0), Pt(w), Pt(cap_h))
                 tb.name = f"{n['id']}_cap"
@@ -669,29 +666,14 @@ def build_pptx(solved: Dict[str, Any], out_path: Path, wireframe: bool = False, 
                 write_paragraphs(tb.text_frame, [(cap, font_tiers["T3"], False, pal["ink"])], font_name)
 
         elif ntype == "section_tab":
-            # Crisp architectural section tab + hairline rule (ReIF / editorial divider)
-            rc = resolve_role(pal, n.get("role", "neutral"), wireframe)
+            # Clean borderless editorial subheading (NO UI tab box and NO full-width <hr> underline!)
             title = n.get("title", "")
             sub = n.get("subtitle", "")
-            tab_w = min(w * 0.55, max(78.0, len(title) * font_tiers["T3"] * 0.64 + 18.0))
-            tab_h = min(h, 18.0)
-            ty = y + (h - tab_h) / 2.0
-            tab = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Pt(x), Pt(ty), Pt(tab_w), Pt(tab_h))
-            tab.name = n["id"]
-            tab.fill.solid()
-            tab.fill.fore_color.rgb = rgb("#FFFFFF" if wireframe else rc["fill"])
-            tab.line.color.rgb = rgb(rc["stroke"])
-            tab.line.width = Pt(0.75)
-            disable_shadow(tab)
-            configure_text_frame(tab.text_frame, 4, 4, 0, 0)
-            write_paragraphs(tab.text_frame, [(title, font_tiers["T3"], True, rc["text"])], font_name, PP_ALIGN.CENTER)
-            # Thin baseline rule extending to right edge
-            add_polyline_arrow(slide, [[x + tab_w, ty + tab_h], [x + w, ty + tab_h]], pal["stage_border"], 0.75, False, False, False, "sm", f"{n['id']}_rule")
-            if sub:
-                tb = slide.shapes.add_textbox(Pt(x + tab_w + 6.0), Pt(ty), Pt(max(20.0, w - tab_w - 6.0)), Pt(tab_h))
-                tb.name = f"{n['id']}_sub"
-                configure_text_frame(tb.text_frame, 2, 2, 0, 0)
-                write_paragraphs(tb.text_frame, [(sub, font_tiers["T4"], False, pal["muted_ink"])], font_name, PP_ALIGN.LEFT)
+            text_out = f"{title}  ({sub})" if sub else title
+            tb = slide.shapes.add_textbox(Pt(x), Pt(y), Pt(w), Pt(h))
+            tb.name = n["id"]
+            configure_text_frame(tb.text_frame, 1, 1, 0, 0)
+            write_paragraphs(tb.text_frame, [(text_out, font_tiers["T3"], True, "#111111")], font_name, PP_ALIGN.LEFT)
 
         elif ntype == "matrix":
             # Crisp native R x C weight/slot matrix (e.g. attention weights, memory read/write)
