@@ -218,6 +218,22 @@ def adapt_colorhunt_to_academic(
     sec_hex = blend_hex(primary_raw["hex"], stone_raw["hex"], 0.35)
     secondary = _make_role_from_hex(sec_hex)
 
+    # Hero = elevated luminance/saturation step so core innovation pops clearly even in grayscale!
+    ph, ps, pv = hex_to_hsv(primary_raw["hex"])
+    hero = {
+        "fill": hsv_to_hex(ph, max(0.10, min(0.24, ps * 0.62)), 0.85),
+        "stroke": hsv_to_hex(ph, max(0.18, min(0.45, ps * 0.95)), 0.34),
+        "text": "#000000",
+        "token": primary["stroke"],
+    }
+    # Deep anchor = compact low-luminance block/token anchor with crisp white text
+    deep_anchor = {
+        "fill": primary["stroke"],
+        "stroke": hsv_to_hex(ph, max(0.18, min(0.45, ps * 0.95)), 0.30),
+        "text": "#FFFFFF",
+        "token": primary["stroke"],
+    }
+
     lh, ls, lv = hex_to_hsv(lightest["hex"])
     stage_bg = hsv_to_hex(lh, min(0.03, ls), 0.98)
     stage_border = hsv_to_hex(lh, min(0.10, max(0.04, ls)), 0.68)
@@ -239,20 +255,23 @@ def adapt_colorhunt_to_academic(
         "name": display_name or f"Color Hunt Custom ({palette_id})",
         "colorhunt_origin": [c.upper() for c in colors],
         "colorhunt_likes": source_note,
-        "vibe": f"Auto-adapted from Color Hunt {', '.join(c.upper() for c in colors)} under CCF-A fresh editorial guardrails.",
+        "vibe": f"Auto-adapted from Color Hunt {', '.join(c.upper() for c in colors)} with 4-step grayscale luminance hierarchy.",
         "canvas_bg": "#FFFFFF",
         "stage_bg": stage_bg,
         "stage_border": stage_border,
         "stage_header_bg": stage_header_bg,
         "ink": ink,
         "muted_ink": muted_ink,
+        "text_on_dark": "#FFFFFF",
         "connector": connector,
         "roles": {
-            "primary": primary,
-            "stone": stone,
             "neutral": neutral,
+            "stone": stone,
+            "primary": primary,
             "secondary": secondary,
+            "hero": hero,
             "accent": accent,
+            "deep_anchor": deep_anchor,
         },
         "chart_series": chart_series,
     }

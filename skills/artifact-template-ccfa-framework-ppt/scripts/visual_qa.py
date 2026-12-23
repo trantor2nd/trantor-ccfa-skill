@@ -90,6 +90,13 @@ def make_paper_preview(slide_png: Path, out_path: Path, paper_width_mm: float = 
     return str(out_path)
 
 
+def make_grayscale_audit(slide_png: Path, out_path: Path) -> str:
+    """Export perceptual grayscale render to verify Value/Luminance visual hierarchy without color."""
+    im = Image.open(slide_png).convert("L")
+    im.save(out_path)
+    return str(out_path)
+
+
 def check_typography_and_overflow(pptx_path: Path) -> Dict[str, Any]:
     prs = Presentation(str(pptx_path))
     slide = prs.slides[0]
@@ -217,6 +224,16 @@ def check_pixels_and_palette(slide_png: Path, pptx_path: Path) -> Dict[str, Any]
             eroded &= raw_heavy[2 + dy : h - 2 + dy, 2 + dx : w - 2 + dx]
     heavy_fill_pct = float(eroded.mean()) * 100.0 if eroded.size > 0 else 0.0
 
+    # Grayscale Value/Luminance hierarchy check (catch flat equi-luminant macaron collapse!)
+    lum_2d = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
+    lum_eval = lum_2d[eval_mask]
+    # Look at filled diagram surfaces (excluding pure white background and very thin dark text/lines)
+    filled_mask = (~nw_eval) & (lum_eval > 0.22) & (lum_eval < 0.98)
+    pale_only_mask = filled_mask & (lum_eval >= 0.88)
+    hero_mid_mask = filled_mask & (lum_eval >= 0.35) & (lum_eval < 0.88)
+    filled_total = int(filled_mask.sum())
+    hero_mid_share_pct = round(float(hero_mid_mask.sum()) / max(1, filled_total) * 100.0, 1) if filled_total > 100 else 0.0
+
     hard_issues: List[str] = []
     hints: List[str] = []
     if vivid_pct > 2.5:
@@ -227,16 +244,22 @@ def check_pixels_and_palette(slide_png: Path, pptx_path: Path) -> Dict[str, Any]
         hard_issues.append(f"Heavy dark colored fill ratio {heavy_fill_pct:.2f}% exceeds ceiling (<= 2.0%).")
     if mean_sat > 0.30:
         hints.append(f"Mean colored saturation is {mean_sat:.3f} (ideal <= 0.25 for composed Earth aesthetic).")
+    if filled_total > 500 and hero_mid_share_pct < 8.0:
+        hints.append(
+            f"FLAT_GRAYSCALE_RISK: only {hero_mid_share_pct:.1f}% of filled surfaces occupy mid/hero luminance (L in 0.35-0.88). "
+            "Inspect grayscale-audit.png to ensure core innovations stand out clearly instead of collapsing into flat gray."
+        )
 
     status = "RED" if hard_issues else "GREEN"
     return {
-        "check": "Fresh Aesthetic & Visual Telemetry",
+        "check": "Fresh Aesthetic & Grayscale Hierarchy Telemetry",
         "status": status,
         "white_bg_pct": round(white_pct, 1),
         "margins_pct": margins,
         "vivid_pixel_pct": round(vivid_pct, 2),
         "mean_colored_sat": round(mean_sat, 3),
         "heavy_dark_fill_pct": round(heavy_fill_pct, 2),
+        "hero_mid_luminance_share_pct": hero_mid_share_pct,
         "issues": hard_issues,
         "hints": hints,
     }
@@ -276,6 +299,7 @@ def main():
     render_info = render_pptx(pptx_path, out_dir, width_px=args.width_px)
     slide_png = Path(render_info["slide_png"])
     paper_preview = make_paper_preview(slide_png, out_dir / "paper-preview-180mm.png", paper_width_mm=args.paper_width_mm)
+    grayscale_audit = make_grayscale_audit(slide_png, out_dir / "grayscale-audit.png")
 
     checks = [
         check_typography_and_overflow(pptx_path),
@@ -292,6 +316,7 @@ def main():
         "slide_png": str(slide_png.resolve()),
         "content_png": str(Path(render_info["content_png"]).resolve()),
         "paper_preview_png": str(Path(paper_preview).resolve()),
+        "grayscale_audit_png": str(Path(grayscale_audit).resolve()),
         "checks": checks,
     }
 
@@ -305,8 +330,9 @@ def main():
             print(f"          [DEFECT] {iss}")
         for hnt in c.get("hints", []):
             print(f"          [HINT]   {hnt}")
-    print(f"Inspect visually: {slide_png}")
-    print(f"Print preview:    {paper_preview}")
+    print(f"Inspect visually:  {slide_png}")
+    print(f"Grayscale audit:   {grayscale_audit}")
+    print(f"Print preview:     {paper_preview}")
     sys.exit(1 if overall == "RED" else 0)
 
 

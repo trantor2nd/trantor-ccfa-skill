@@ -461,25 +461,27 @@ def build_pptx(solved: Dict[str, Any], out_path: Path, wireframe: bool = False, 
                     ghost.line.width = Pt(0.95)
                     disable_shadow(ghost)
 
-            sh = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Pt(x), Pt(y), Pt(w), Pt(h))
+            shape_kind = MSO_SHAPE.RECTANGLE if n.get("sharp", False) else MSO_SHAPE.ROUNDED_RECTANGLE
+            sh = slide.shapes.add_shape(shape_kind, Pt(x), Pt(y), Pt(w), Pt(h))
             sh.name = n["id"]
-            adj = 0.14 if style == "pill" else (0.05 if style == "module" else 0.04)
-            set_rounded_adj(sh, adj)
+            if not n.get("sharp", False):
+                adj = 0.14 if style == "pill" else (0.05 if style == "module" else 0.04)
+                set_rounded_adj(sh, adj)
             if wireframe:
                 sh.fill.background()
                 sh.line.color.rgb = rgb("#333333")
                 sh.line.width = Pt(0.9)
             else:
-                is_dark = bool(n.get("dark_fill", False))
+                is_dark = bool(n.get("dark_fill", False) or role == "deep_anchor")
                 is_borderless = bool(n.get("borderless", style == "borderless"))
-                fill_hex = rc["stroke"] if is_dark else ("#FFFFFF" if style in ("sub_op", "dashed_box") else rc["fill"])
+                fill_hex = rc["fill"] if role == "deep_anchor" else (rc["stroke"] if is_dark else ("#FFFFFF" if style in ("sub_op", "dashed_box") else rc["fill"]))
                 sh.fill.solid()
                 sh.fill.fore_color.rgb = rgb(fill_hex)
                 if is_borderless or is_dark:
                     sh.line.fill.background()
                 else:
                     sh.line.color.rgb = rgb(rc["stroke"])
-                    sh.line.width = Pt(1.05 if style == "module" else 0.85)
+                    sh.line.width = Pt(1.35 if role == "hero" else (1.05 if style == "module" else 0.85))
                     if style == "dashed_box":
                         sh.line.dash_style = MSO_LINE_DASH_STYLE.DASH
             disable_shadow(sh)
@@ -499,7 +501,7 @@ def build_pptx(solved: Dict[str, Any], out_path: Path, wireframe: bool = False, 
             lines: List[Tuple[str, float, bool, str]] = []
             t_tier = n.get("font_tier", "T2")
             t_bold = n.get("bold", style == "module")
-            txt_color = "#FFFFFF" if (n.get("dark_fill", False) and not wireframe) else "#111111"
+            txt_color = "#FFFFFF" if ((n.get("dark_fill", False) or role == "deep_anchor") and not wireframe) else "#111111"
             if title:
                 for ln_txt in title.split("\n"):
                     lines.append((ln_txt, font_tiers[t_tier], t_bold, txt_color))
